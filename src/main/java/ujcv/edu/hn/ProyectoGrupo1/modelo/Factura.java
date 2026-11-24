@@ -123,7 +123,7 @@ public class Factura {
             joinColumns = @JoinColumn(name = "factura_id"),
             inverseJoinColumns = @JoinColumn(name = "autoparte_id")
     )
-    @ListProperties("sku, descripcion, marca, modelo, precioBase+")
+    @ListProperties("sku, descripcion, marca, modelo, precioBase+, estadoGarantia")
     Collection<Autoparte> autopartes = new ArrayList<>();
 
     @OneToMany(
