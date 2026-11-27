@@ -21,7 +21,12 @@
 		<controlador-modo nombre="Void"/>
 	</modulo>
 
-	
+	<modulo nombre="CuadroMando">
+		<modelo nombre="CuadroMando"/>
+		<controlador nombre="CuadroMando"/>
+		<controlador-modo nombre="DetailOnly"/>
+	</modulo>
+
 	<!--
 	Podemos definir módulos adicionales, por ejemplo: 	
 	<modulo nombre="ProfesorSoloLectura">

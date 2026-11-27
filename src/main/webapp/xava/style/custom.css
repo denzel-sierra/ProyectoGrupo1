@@ -1,3 +1,26 @@
-/*
-Pon aqu� tu propio estilo
-*/
+/* Ajustar el ancho del dashboard */
+#ox_ProyectoGrupo1_CuadroMando__core .ox-view {
+    max-width: 1300px;
+    margin-top: 30px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Ajustar los LargeDisplay */
+#ox_ProyectoGrupo1_CuadroMando__editor_ingresos .ox-large-display {
+    width: 300px;
+    margin-right: -5px;
+    padding-right: 0px;
+}
+
+#ox_ProyectoGrupo1_CuadroMando__editor_egresos .ox-large-display {
+    width: 300px;
+}
+
+#ox_ProyectoGrupo1_CuadroMando__editor_balance .ox-large-display {
+    width: 300px;
+}
+
+#ox_ProyectoGrupo1_CuadroMando__editor_numeroVentas .ox-large-display {
+    width: 300px;
+}

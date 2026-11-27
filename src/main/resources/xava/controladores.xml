@@ -63,4 +63,18 @@ https://github.com/openxava/openxava/blob/master/openxavatest/src/main/resources
                 clase="ujcv.edu.hn.ProyectoGrupo1.acciones.AnularFacturaAction"/>
     </controlador>
 
+    <controlador nombre="CuadroMando">
+        <accion nombre="calcularDashboard"
+                etiqueta="Calcular Balance"
+                modo="detail"
+                al-iniciar="true"
+                icono="calculator"
+                clase="ujcv.edu.hn.ProyectoGrupo1.acciones.CalcularDashboardAction"/>
+        <accion nombre="exportarExcel"
+                etiqueta="Exportar a Excel"
+                modo="detail"
+                icono="file-excel"
+                clase="ujcv.edu.hn.ProyectoGrupo1.acciones.ExportarDashboardExcelAction"/>
+    </controlador>
+
 </controladores>
