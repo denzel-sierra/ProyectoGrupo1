@@ -27,7 +27,10 @@ public class RolesModulesHelperProvider extends ModulesHelperProvider {
             Map.entry("Factura", "accesoVentas"),
             Map.entry("ConsultaAutoparte", "accesoVentas"),
             Map.entry("Reclamo", "accesoVentas"),
-            Map.entry("CuadroMando", "accesoAnalitica")
+            Map.entry("CuadroMando", "accesoAnalitica"),
+            Map.entry("ReporteVentas", "accesoAnalitica"),
+            Map.entry("StockEstancado", "accesoAnalitica"),
+            Map.entry("AltaRotacion", "accesoAnalitica")
     );
 
     @Override

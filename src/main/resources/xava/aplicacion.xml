@@ -27,6 +27,33 @@
 		<controlador-modo nombre="DetailOnly"/>
 	</modulo>
 
+	<modulo nombre="ReporteVentas">
+		<var-entorno nombre="XAVA_LIST_ACTION" valor=""/>
+		<modelo nombre="Factura"/>
+		<tab nombre="Ventas"/>
+		<controlador nombre="Print"/>
+		<controlador nombre="ListOnly"/>
+		<controlador-modo nombre="Void"/>
+	</modulo>
+
+	<modulo nombre="StockEstancado">
+		<var-entorno nombre="XAVA_LIST_ACTION" valor=""/>
+		<modelo nombre="Autoparte"/>
+		<tab nombre="Estancado"/>
+		<controlador nombre="Print"/>
+		<controlador nombre="ListOnly"/>
+		<controlador-modo nombre="Void"/>
+	</modulo>
+
+	<modulo nombre="AltaRotacion">
+		<var-entorno nombre="XAVA_LIST_ACTION" valor=""/>
+		<modelo nombre="Autoparte"/>
+		<tab nombre="Vendidas"/>
+		<controlador nombre="Print"/>
+		<controlador nombre="ListOnly"/>
+		<controlador-modo nombre="Void"/>
+	</modulo>
+
 	<!--
 	Podemos definir módulos adicionales, por ejemplo: 	
 	<modulo nombre="ProfesorSoloLectura">

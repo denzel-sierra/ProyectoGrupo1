@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.openxava.annotations.*;
 import org.openxava.jpa.XPersistence;
+import ujcv.edu.hn.ProyectoGrupo1.herramientas.FiltroStockEstancado;
 import ujcv.edu.hn.ProyectoGrupo1.validadores.ValidadorAutoparte;
 
 @Entity
@@ -24,7 +25,7 @@ import ujcv.edu.hn.ProyectoGrupo1.validadores.ValidadorAutoparte;
         }
 )
 @View(members =
-        "Identificacion [ sku, estado, fechaVenta, creadoEn ];" +
+        "Identificacion [ sku, estado, fechaVenta, creadoEn; estadoRotacion ];" +
                 "DatosDeLaAutoparte [" +
                 "   descripcion;" +
                 "   marca, modelo, anio;" +
@@ -39,7 +40,18 @@ import ujcv.edu.hn.ProyectoGrupo1.validadores.ValidadorAutoparte;
         @Tab(properties = "sku, descripcion, marca, modelo, anio, condicion, estado, categoria.nombre, ubicacion.zona, ubicacion.pasillo, ubicacion.estante, lote.codigo, costoProrrateado, precioBase"),
         @Tab(name = "Consulta",
                 properties = "sku, descripcion, marca, modelo, anio, condicion, estado, disponibilidad, fechaVenta, precioVenta, avisoPrecio, categoria.nombre, ubicacion.zona, ubicacion.pasillo, ubicacion.estante, ubicacion.nivel",
-                defaultOrder = "${sku} asc")
+                defaultOrder = "${sku} asc"),
+        // HU-16 / S-02: piezas Disponibles con mas de 90 dias sin venderse
+        @Tab(name = "Estancado",
+                baseCondition = "${estado} = 'Disponible' and ${creadoEn} < ?",
+                filter = FiltroStockEstancado.class,
+                properties = "sku, descripcion, categoria.nombre, marca, modelo, creadoEn, diasEnStock, estadoRotacion",
+                defaultOrder = "${creadoEn} asc"),
+        // HU-16 / S-02: piezas vendidas (alta rotacion); se filtra por fecha de venta y categoria
+        @Tab(name = "Vendidas",
+                baseCondition = "${estado} = 'Vendida'",
+                properties = "sku, descripcion, categoria.nombre, marca, modelo, fechaVenta, diasEnStock",
+                defaultOrder = "${fechaVenta} desc")
 })
 public class Autoparte {
 
@@ -158,6 +170,30 @@ public class Autoparte {
         if (hasta == null) return "Sin garantia";
         String f = hasta.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
         return isGarantiaVigente() ? "VIGENTE hasta " + f : "Vencida el " + f;
+    }
+
+    // HU-16: dias que la pieza lleva en el inventario (hasta venderse, o hasta hoy)
+    @Depends("estado, fechaVenta, creadoEn")
+    public long getDiasEnStock() {
+        if (creadoEn == null) return 0;
+        LocalDateTime fin = (estado == EstadoAutoparte.Vendida && fechaVenta != null)
+                ? fechaVenta : LocalDateTime.now();
+        return Math.max(0, java.time.temporal.ChronoUnit.DAYS.between(creadoEn, fin));
+    }
+
+    // HU-16 CA-01 y CA-02: estado de rotacion de la pieza
+    @Depends("estado, fechaVenta, creadoEn")
+    public String getEstadoRotacion() {
+        if (estado == EstadoAutoparte.Vendida) return "Vendida";
+        if (estado != EstadoAutoparte.Disponible) return "No aplica";
+        long dias = getDiasEnStock();
+        if (dias > FiltroStockEstancado.DIAS_CRITICA) {
+            return "CRITICA: mas de 180 dias en stock - se sugiere aplicar promocion o descuento";
+        }
+        if (dias > FiltroStockEstancado.DIAS_ESTANCADA) {
+            return "ESTANCADA: mas de 90 dias sin movimiento";
+        }
+        return "Normal";
     }
 
     private boolean tienePrecio() {

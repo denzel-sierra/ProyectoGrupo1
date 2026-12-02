@@ -51,10 +51,17 @@ import lombok.*;
                 "]"
 )
 
-@Tab(
-        properties = "numeroFactura, estado, fechaHora, cliente.nombre, cliente.rtnDni, vendedor, subtotal, impuesto, total",
-        defaultOrder = "${id} desc"
-)
+@Tabs({
+        @Tab(
+                properties = "numeroFactura, estado, fechaHora, cliente.nombre, cliente.rtnDni, vendedor, subtotal, impuesto, total",
+                defaultOrder = "${id} desc"
+        ),
+        // S-06: reporte de ventas por periodo (solo facturas emitidas, con totales)
+        @Tab(name = "Ventas",
+                baseCondition = "${estado} = 'Emitida'",
+                properties = "numeroFactura, fechaEmision, cliente.nombre, vendedor, subtotal+, impuesto+, total+",
+                defaultOrder = "${fechaEmision} desc")
+})
 
 public class Factura {
 
