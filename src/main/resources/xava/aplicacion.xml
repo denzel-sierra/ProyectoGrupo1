@@ -54,6 +54,12 @@
 		<controlador-modo nombre="Void"/>
 	</modulo>
 
+	<modulo nombre="RentabilidadLote">
+		<modelo nombre="RentabilidadLote"/>
+		<controlador nombre="RentabilidadLote"/>
+		<controlador-modo nombre="DetailOnly"/>
+	</modulo>
+
 	<!--
 	Podemos definir módulos adicionales, por ejemplo: 	
 	<modulo nombre="ProfesorSoloLectura">
