@@ -8,8 +8,10 @@ import org.openxava.jpa.XPersistence;
 
 import jakarta.persistence.EntityManager;
 import ujcv.edu.hn.ProyectoGrupo1.modelo.Factura;
+import ujcv.edu.hn.ProyectoGrupo1.servicios.RegistroBitacora;
 
-// Boton "Anular": deja la factura como anulada y devuelve las autopartes al inventario.
+// Boton "Anular": deja la factura como anulada, devuelve las autopartes al inventario
+// y registra la anulacion en la bitacora de auditoria (HU-20 / RN-08).
 public class AnularFacturaAction extends ViewBaseAction {
 
     @Override
@@ -33,6 +35,17 @@ public class AnularFacturaAction extends ViewBaseAction {
             addError("error_factura", e.getMessage());
             return;
         }
+
+        // HU-20 / RN-08: registrar la anulacion en la bitacora de auditoria
+        String motivo = (String) getView().getValue("motivoAnulacion");
+        if (motivo == null || motivo.isBlank()) {
+            motivo = "Anulacion de factura";
+        }
+        String detalle = "Factura " + factura.getNumeroFactura() + " anulada"
+                + (factura.getCliente() != null ? " | cliente: " + factura.getCliente().getNombre() : "")
+                + " | total: " + factura.getTotal();
+        RegistroBitacora.registrar("FACTURA_ANULADA", "Factura", factura.getId(),
+                detalle, motivo, factura.getTotal());
 
         addMessage("info_factura", "Factura " + factura.getNumeroFactura()
                 + " anulada. Las autopartes volvieron a estar disponibles.");

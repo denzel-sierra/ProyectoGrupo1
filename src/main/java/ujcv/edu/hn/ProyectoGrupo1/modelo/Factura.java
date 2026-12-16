@@ -48,6 +48,9 @@ import lombok.*;
                 "   porcentajeImpuesto;" +
                 "   subtotal, impuesto, total;" +
                 "   totalPagado, saldoPendiente" +
+                "];" +
+                "Anulacion [" +
+                "   motivoAnulacion" +
                 "]"
 )
 
@@ -180,6 +183,10 @@ public class Factura {
     @Transient
     @Hidden
     boolean operacionInterna;
+
+    @Transient
+    @Stereotype("MEMO")
+    String motivoAnulacion;
 
     @Transient
     private Map<Integer, Autoparte> autopartesAlCargar = new HashMap<>();
