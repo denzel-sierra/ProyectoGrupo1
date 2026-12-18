@@ -30,7 +30,12 @@ public class ExportarRentabilidadExcelAction extends ViewBaseAction implements I
         reporte.setLote(loteSeleccionado);
         if (inicio != null) reporte.setFechaInicio(inicio);
         if (fin != null) reporte.setFechaFin(fin);
-        reporte.calcular();
+        try {
+            reporte.calcular();
+        } catch (Exception e) {
+            addError("error_reporte", "No se pudo exportar la rentabilidad: " + e.getMessage());
+            return;
+        }
 
         JxlsWorkbook wb = new JxlsWorkbook("Rentabilidad_Por_Lote");
         JxlsSheet sheet = wb.addSheet("Rentabilidad Lote");
@@ -43,7 +48,10 @@ public class ExportarRentabilidadExcelAction extends ViewBaseAction implements I
         sheet.setValue(1, 1, "ERP YONKER ACOSTA - RENTABILIDAD POR LOTE O CONTENEDOR (S-03)", tituloStyle);
         String filtroTexto = (loteSeleccionado != null)
                 ? "Lote seleccionado: " + loteSeleccionado.getCodigo()
-                : "Periodo de adquisicion: " + reporte.getFechaInicio() + " al " + reporte.getFechaFin();
+                : (reporte.getFechaInicio() == null && reporte.getFechaFin() == null)
+                        ? "Todos los lotes"
+                        : "Periodo de adquisicion: " + (reporte.getFechaInicio() != null ? reporte.getFechaInicio() : "inicio")
+                                + " al " + (reporte.getFechaFin() != null ? reporte.getFechaFin() : "hoy");
         sheet.setValue(1, 2, filtroTexto);
 
         // Resumen de totales

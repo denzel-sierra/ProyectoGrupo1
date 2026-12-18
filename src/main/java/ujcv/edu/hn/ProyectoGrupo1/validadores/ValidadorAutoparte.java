@@ -1,6 +1,7 @@
 package ujcv.edu.hn.ProyectoGrupo1.validadores;
 
 import jakarta.persistence.EntityManager;
+import java.math.BigDecimal;
 import java.time.Year;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,6 +17,9 @@ public class ValidadorAutoparte implements IValidator {
     Integer id;
     String descripcion;
     Integer anio;
+    Integer anioHasta;
+    BigDecimal precioBase;
+    BigDecimal costoProrrateado;
     Ubicacion ubicacion;
 
     @Override
@@ -29,6 +33,17 @@ public class ValidadorAutoparte implements IValidator {
         int anioActual = Year.now().getValue();
         if (anio != null && (anio < 1980 || anio > anioActual)) {
             errors.add("anio_invalido");
+        }
+
+        // Compatibilidad: el anio hasta no puede ser menor al anio desde ni mayor al anio actual
+        if (anioHasta != null && (anioHasta < 1980 || anioHasta > anioActual || (anio != null && anioHasta < anio))) {
+            errors.add("anio_hasta_invalido");
+        }
+
+        // RN-07: el precio de venta no puede ser menor al costo prorrateado (precio 0 = sin precio asignado)
+        if (precioBase != null && costoProrrateado != null && precioBase.signum() > 0
+                && precioBase.compareTo(costoProrrateado) < 0) {
+            errors.add("precio_menor_costo");
         }
 
         // Validación HU-02 (CA-02): Advertir si la ubicación ya está ocupada por otra pieza disponible

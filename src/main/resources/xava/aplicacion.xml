@@ -60,6 +60,22 @@
 		<controlador-modo nombre="DetailOnly"/>
 	</modulo>
 
+	<modulo nombre="Bitacora">
+		<var-entorno nombre="XAVA_LIST_ACTION" valor=""/>
+		<modelo nombre="Bitacora"/>
+		<controlador nombre="Print"/>
+		<controlador nombre="ListOnly"/>
+		<controlador-modo nombre="Void"/>
+	</modulo>
+
+	<modulo nombre="Existencia">
+		<var-entorno nombre="XAVA_LIST_ACTION" valor=""/>
+		<modelo nombre="Existencia"/>
+		<controlador nombre="Print"/>
+		<controlador nombre="ListOnly"/>
+		<controlador-modo nombre="Void"/>
+	</modulo>
+
 	<!--
 	Podemos definir módulos adicionales, por ejemplo: 	
 	<modulo nombre="ProfesorSoloLectura">

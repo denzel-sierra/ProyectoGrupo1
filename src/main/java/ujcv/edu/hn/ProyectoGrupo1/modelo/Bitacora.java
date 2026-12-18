@@ -12,7 +12,7 @@ import org.openxava.util.Users;
 @Getter @Setter
 @Table(name = "bitacora")
 @View(members = "fechaHora, usuario; evento, entidad, idEntidad; detalle; motivo; monto")
-@Tab(properties = "fechaHora, usuario, evento, entidad, idEntidad, detalle, monto",
+@Tab(properties = "fechaHora, usuario, evento, entidad, idEntidad, detalle, motivo, monto",
         defaultOrder = "${fechaHora} desc")
 public class Bitacora {
 

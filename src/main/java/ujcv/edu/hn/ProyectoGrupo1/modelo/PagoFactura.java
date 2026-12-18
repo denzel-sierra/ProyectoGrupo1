@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import org.openxava.annotations.*;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.DecimalMin;
 import lombok.*;
 
@@ -40,4 +41,10 @@ public class PagoFactura {
     // Numero de autorizacion de la tarjeta, de transferencia, de cheque, etc.
     @Column(length = 60)
     String referencia;
+
+    // HU-14 CA-02: con tarjeta hay que anotar el numero de referencia o autorizacion
+    @AssertTrue(message = "Ingrese el numero de referencia del pago con tarjeta o transferencia")
+    public boolean isReferenciaCompleta() {
+        return metodo == null || metodo == MetodoPago.Efectivo || (referencia != null && !referencia.isBlank());
+    }
 }

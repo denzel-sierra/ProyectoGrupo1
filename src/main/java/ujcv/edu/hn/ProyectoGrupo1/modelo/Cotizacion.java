@@ -24,7 +24,7 @@ import lombok.*;
 @Table(name = "cotizaciones")
 @View(members =
         "Cotizacion [" +
-                "   numeroCotizacion, estado;" +
+                "   numeroCotizacion, estado, vigencia;" +
                 "   fechaHora, fechaVencimiento;" +
                 "   vendedor" +
                 "];" +
@@ -37,7 +37,8 @@ import lombok.*;
                 "];" +
                 "Totales [" +
                 "   porcentajeImpuesto;" +
-                "   subtotal, impuesto, total" +
+                "   porcentajeDescuento, subtotal, descuentoTaller;" +
+                "   impuesto, total" +
                 "];" +
                 "Observaciones [" +
                 "   observaciones" +
@@ -47,13 +48,13 @@ import lombok.*;
                 "]"
 )
 @Tab(
-        properties = "numeroCotizacion, fechaHora, fechaVencimiento, cliente.nombre, estado, subtotal, impuesto, total",
+        properties = "numeroCotizacion, fechaHora, fechaVencimiento, cliente.nombre, estado, vigencia, subtotal, impuesto, total",
         defaultOrder = "${id} desc"
 )
 public class Cotizacion {
 
-    // 1. IMPUESTO FIJO EN 12%
-    private static final BigDecimal IMPUESTO_POR_DEFECTO = new BigDecimal("12.00");
+    // 1. IMPUESTO FIJO EN 15%
+    private static final BigDecimal IMPUESTO_POR_DEFECTO = new BigDecimal("15.00");
     private static final int DIAS_DE_VIGENCIA = 15;
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -88,6 +89,15 @@ public class Cotizacion {
     @DescriptionsList(descriptionProperties = "nombre, rtnDni")
     Cliente cliente;
 
+    // HU-11 CA-02: una cotizacion que no se concreto antes de su fecha de vencimiento se muestra como VENCIDA
+    @Depends("estado, fechaVencimiento")
+    @ReadOnly
+    public String getVigencia() {
+        if (estado == EstadoCotizacion.Convertida) return "Convertida";
+        if (fechaVencimiento != null && LocalDate.now().isAfter(fechaVencimiento)) return "VENCIDA";
+        return "Vigente";
+    }
+
     @Depends("cliente")
     @ReadOnly
     public String getRtnCliente() {
@@ -101,7 +111,7 @@ public class Cotizacion {
     }
 
     // 2. SE QUITÓ @CollectionView("Simple") para poder seleccionar piezas sin fallos
-    @SearchListCondition("${estado} = 'Disponible'")
+    @SearchListCondition("${estado} = 'Disponible' and ${precioBase} > 0")
     @ManyToMany
     @JoinTable(name = "cotizacion_autopartes",
             joinColumns = @JoinColumn(name = "cotizacion_id"),
@@ -109,12 +119,12 @@ public class Cotizacion {
     @ListProperties("sku, descripcion, marca, modelo, precioBase+")
     Collection<Autoparte> autopartes = new ArrayList<>();
 
-    // 3. IMPUESTO FIJO: Con @ReadOnly ya no es editable y queda congelado en 12%
+    // 3. IMPUESTO FIJO: Con @ReadOnly ya no es editable y queda congelado en 15%
     @Column(name = "porcentaje_impuesto", precision = 5, scale = 2)
     @ReadOnly
     BigDecimal porcentajeImpuesto = IMPUESTO_POR_DEFECTO;
 
-    // 4. TOTALES EN VIVO CON @Calculation (12% DIRECTO)
+    // 4. TOTALES EN VIVO CON @Calculation (15% DIRECTO)
     @Column(precision = 12, scale = 2)
     @Money
     @ReadOnly
@@ -124,14 +134,27 @@ public class Cotizacion {
     @Column(precision = 12, scale = 2)
     @Money
     @ReadOnly
-    @Calculation("subtotal * 0.12")
+    @Calculation("(subtotal - descuentoTaller) * 0.15")
     BigDecimal impuesto = BigDecimal.ZERO;
 
     @Column(precision = 12, scale = 2)
     @Money
     @ReadOnly
-    @Calculation("subtotal + impuesto")
+    @Calculation("subtotal - descuentoTaller + impuesto")
     BigDecimal total = BigDecimal.ZERO;
+
+    // RN-05: 10% de descuento sobre el subtotal cuando el cliente es un taller
+    @Depends("cliente")
+    @ReadOnly
+    public BigDecimal getPorcentajeDescuento() {
+        return cliente != null && cliente.isTaller() ? Cliente.DESCUENTO_TALLER.multiply(new BigDecimal("100")) : BigDecimal.ZERO;
+    }
+
+    @Column(name = "descuento_taller", precision = 12, scale = 2)
+    @Money
+    @ReadOnly
+    @Calculation("subtotal * porcentajeDescuento / 100")
+    BigDecimal descuentoTaller = BigDecimal.ZERO;
 
     @Column(length = 500)
     @Stereotype("MEMO")
@@ -164,6 +187,9 @@ public class Cotizacion {
             if (a.getEstado() != EstadoAutoparte.Disponible) {
                 throw new IllegalStateException("La autoparte " + a.getSku() + " ya no esta disponible.");
             }
+            if (a.getPrecioBase() == null || a.getPrecioBase().signum() <= 0) {
+                throw new IllegalStateException("La autoparte " + a.getSku() + " no tiene precio base asignado.");
+            }
         }
 
         Factura factura = new Factura();
@@ -187,11 +213,11 @@ public class Cotizacion {
         if (fechaHora == null) {
             fechaHora = LocalDateTime.now();
         }
-        if (vendedor == null) {
+        if (vendedor == null || vendedor.isBlank()) {
             String usuario = Users.getCurrent();
             vendedor = usuario != null ? usuario : "sistema";
         }
-        if (porcentajeImpuesto == null) {
+        if (porcentajeImpuesto == null || estado == EstadoCotizacion.Vigente) {
             porcentajeImpuesto = IMPUESTO_POR_DEFECTO;
         }
         recalcularTotales();
@@ -207,8 +233,10 @@ public class Cotizacion {
             }
         }
         subtotal = suma.setScale(2, RoundingMode.HALF_UP);
-        impuesto = subtotal.multiply(new BigDecimal("0.12")).setScale(2, RoundingMode.HALF_UP);
-        total = subtotal.add(impuesto);
+        descuentoTaller = subtotal.multiply(getPorcentajeDescuento()).divide(new BigDecimal("100"), 2, RoundingMode.HALF_UP);
+        BigDecimal base = subtotal.subtract(descuentoTaller);
+        impuesto = base.multiply(new BigDecimal("0.15")).setScale(2, RoundingMode.HALF_UP);
+        total = base.add(impuesto);
     }
 
     // Con el id ya asignado por la base de datos se arma el numero COT-000001

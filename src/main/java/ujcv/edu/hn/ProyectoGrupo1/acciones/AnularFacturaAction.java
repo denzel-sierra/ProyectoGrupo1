@@ -29,6 +29,17 @@ public class AnularFacturaAction extends ViewBaseAction {
             return;
         }
 
+        // RN-08: toda anulacion exige un motivo
+        String motivo = (String) getView().getValue("motivoAnulacion");
+        if (motivo == null || motivo.isBlank()) {
+            addError("error_factura", "Escriba el motivo de la anulacion en el campo 'Motivo de anulacion' (RN-08).");
+            return;
+        }
+        motivo = motivo.trim();
+        if (motivo.length() > 200) {
+            motivo = motivo.substring(0, 200);
+        }
+
         try {
             factura.anular();
         } catch (IllegalStateException e) {
@@ -37,10 +48,6 @@ public class AnularFacturaAction extends ViewBaseAction {
         }
 
         // HU-20 / RN-08: registrar la anulacion en la bitacora de auditoria
-        String motivo = (String) getView().getValue("motivoAnulacion");
-        if (motivo == null || motivo.isBlank()) {
-            motivo = "Anulacion de factura";
-        }
         String detalle = "Factura " + factura.getNumeroFactura() + " anulada"
                 + (factura.getCliente() != null ? " | cliente: " + factura.getCliente().getNombre() : "")
                 + " | total: " + factura.getTotal();

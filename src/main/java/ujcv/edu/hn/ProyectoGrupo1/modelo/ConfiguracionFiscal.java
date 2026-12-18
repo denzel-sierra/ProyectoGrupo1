@@ -26,16 +26,20 @@ import lombok.*;
                 "Numeracion [" +
                 "   establecimiento, puntoEmision, tipoDocumento;" +
                 "   rangoInicial, rangoFinal;" +
-                "   ultimoNumeroEmitido;" +
+                "   ultimoNumeroEmitido, facturasRestantes;" +
+                "   avisoRango;" +
                 "   rangoAutorizado" +
                 "];" +
                 "activa"
 )
 @Tab(
-        properties = "cai, establecimiento, puntoEmision, rangoInicial, rangoFinal, ultimoNumeroEmitido, fechaLimiteEmision, activa",
+        properties = "cai, establecimiento, puntoEmision, rangoInicial, rangoFinal, ultimoNumeroEmitido, facturasRestantes, fechaLimiteEmision, activa",
         defaultOrder = "${id} desc"
 )
 public class ConfiguracionFiscal {
+
+    // HU-10 CA-02: se avisa cuando quedan menos de estas facturas en el rango autorizado
+    public static final int UMBRAL_AVISO = 50;
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Hidden
@@ -83,6 +87,21 @@ public class ConfiguracionFiscal {
             return "";
         }
         return formatearNumero(rangoInicial) + " al " + formatearNumero(rangoFinal);
+    }
+
+    @Depends("rangoInicial, rangoFinal, ultimoNumeroEmitido")
+    public int getFacturasRestantes() {
+        if (rangoFinal == null) return 0;
+        int actual = ultimoNumeroEmitido == null ? 0 : ultimoNumeroEmitido;
+        int base = Math.max(actual, (rangoInicial == null ? 1 : rangoInicial) - 1);
+        return Math.max(0, rangoFinal - base);
+    }
+
+    @Depends("rangoInicial, rangoFinal, ultimoNumeroEmitido")
+    public String getAvisoRango() {
+        int restantes = getFacturasRestantes();
+        if (restantes >= UMBRAL_AVISO) return "";
+        return "ATENCION: quedan solo " + restantes + " facturas en el rango autorizado. Solicite un nuevo rango al SAR.";
     }
 
     @AssertTrue(message = "El rango final debe ser mayor o igual al rango inicial")

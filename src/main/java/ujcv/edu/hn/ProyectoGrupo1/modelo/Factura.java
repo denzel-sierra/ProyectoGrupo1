@@ -17,7 +17,7 @@ import lombok.*;
 
 /**
  * Entidad Factura adaptada para OpenXava y normativa fiscal SAR (Honduras).
- * Totales calculados en tiempo real con @Calculation, desstock a 'Vendida' e impuesto fijo al 12%.
+ * Totales calculados en tiempo real con @Calculation, desstock a 'Vendida' e impuesto fijo al 15% (10% de descuento a talleres, RN-05).
  */
 @Entity
 @Getter @Setter
@@ -46,7 +46,8 @@ import lombok.*;
                 "];" +
                 "Totales [" +
                 "   porcentajeImpuesto;" +
-                "   subtotal, impuesto, total;" +
+                "   porcentajeDescuento, subtotal, descuentoTaller;" +
+                "   impuesto, total;" +
                 "   totalPagado, saldoPendiente" +
                 "];" +
                 "Anulacion [" +
@@ -69,7 +70,7 @@ import lombok.*;
 public class Factura {
 
     private static final BigDecimal IMPUESTO_POR_DEFECTO =
-            new BigDecimal("12.00");
+            new BigDecimal("15.00");
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -126,7 +127,7 @@ public class Factura {
         return cliente != null ? cliente.getTipo() : "";
     }
 
-    @SearchListCondition("${estado} = 'Disponible'")
+    @SearchListCondition("${estado} = 'Disponible' and ${precioBase} > 0")
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
             name = "factura_autopartes",
@@ -144,7 +145,7 @@ public class Factura {
     @ListProperties("metodo, monto+, referencia")
     Collection<PagoFactura> pagos = new ArrayList<>();
 
-    // 1. IMPUESTO FIJO: Con @ReadOnly queda establecido en 12.00% y no editable
+    // 1. IMPUESTO FIJO: Con @ReadOnly queda establecido en 15.00% y no editable
     @Column(name = "porcentaje_impuesto", precision = 5, scale = 2)
     @ReadOnly
     BigDecimal porcentajeImpuesto = IMPUESTO_POR_DEFECTO;
@@ -159,14 +160,27 @@ public class Factura {
     @Column(precision = 12, scale = 2)
     @Money
     @ReadOnly
-    @Calculation("subtotal * 0.12")
+    @Calculation("(subtotal - descuentoTaller) * 0.15")
     BigDecimal impuesto = BigDecimal.ZERO;
 
     @Column(precision = 12, scale = 2)
     @Money
     @ReadOnly
-    @Calculation("subtotal + impuesto")
+    @Calculation("subtotal - descuentoTaller + impuesto")
     BigDecimal total = BigDecimal.ZERO;
+
+    // RN-05: 10% de descuento sobre el subtotal cuando el cliente es un taller
+    @Depends("cliente")
+    @ReadOnly
+    public BigDecimal getPorcentajeDescuento() {
+        return cliente != null && cliente.isTaller() ? Cliente.DESCUENTO_TALLER.multiply(new BigDecimal("100")) : BigDecimal.ZERO;
+    }
+
+    @Column(name = "descuento_taller", precision = 12, scale = 2)
+    @Money
+    @ReadOnly
+    @Calculation("subtotal * porcentajeDescuento / 100")
+    BigDecimal descuentoTaller = BigDecimal.ZERO;
 
     @Column(name = "total_pagado", precision = 12, scale = 2)
     @Money
@@ -217,6 +231,19 @@ public class Factura {
             if (a == null || a.getId() == null) continue;
             actualesIds.add(a.getId());
 
+            // HU-18 CA-02 y HU-06 CA-02: una pieza nueva en la factura debe seguir disponible y tener precio
+            if (!autopartesAlCargar.containsKey(a.getId())) {
+                if (a.getEstado() != EstadoAutoparte.Disponible) {
+                    throw new ValidationException("La autoparte " + a.getSku()
+                            + " ya no esta disponible: otra venta la tomo. Quitela de la factura.");
+                }
+                if (a.getPrecioBase() == null || a.getPrecioBase().signum() <= 0) {
+                    throw new ValidationException("La autoparte " + a.getSku()
+                            + " no tiene precio base: consulte al administrador.");
+                }
+                autopartesAlCargar.put(a.getId(), a);
+            }
+
             // Al tener CascadeType.MERGE, Hibernate actualiza la autoparte automáticamente
             a.setEstado(EstadoAutoparte.Vendida);
         }
@@ -258,11 +285,8 @@ public class Factura {
             if (a.getEstado() != EstadoAutoparte.Vendida && a.getEstado() != EstadoAutoparte.Reservada) {
                 throw new IllegalStateException("La autoparte " + a.getSku() + " no está asignada.");
             }
-            BigDecimal precio = (a.getPrecioBase() != null && a.getPrecioBase().signum() > 0)
-                    ? a.getPrecioBase()
-                    : a.getCostoProrrateado();
-            if (precio == null || precio.signum() <= 0) {
-                throw new IllegalStateException("La autoparte " + a.getSku() + " no tiene precio o costo asignado.");
+            if (a.getPrecioBase() == null || a.getPrecioBase().signum() <= 0) {
+                throw new IllegalStateException("La autoparte " + a.getSku() + " no tiene precio base asignado.");
             }
         }
 
@@ -344,11 +368,11 @@ public class Factura {
         if (fechaHora == null) {
             fechaHora = LocalDateTime.now();
         }
-        if (vendedor == null) {
+        if (vendedor == null || vendedor.isBlank()) {
             String usuario = Users.getCurrent();
             vendedor = (usuario != null && !usuario.isBlank()) ? usuario : "sistema";
         }
-        if (porcentajeImpuesto == null) {
+        if (porcentajeImpuesto == null || esBorrador()) {
             porcentajeImpuesto = IMPUESTO_POR_DEFECTO;
         }
     }
@@ -373,8 +397,10 @@ public class Factura {
         }
 
         subtotal = suma.setScale(2, RoundingMode.HALF_UP);
-        impuesto = subtotal.multiply(new BigDecimal("0.12")).setScale(2, RoundingMode.HALF_UP);
-        total = subtotal.add(impuesto);
+        descuentoTaller = subtotal.multiply(getPorcentajeDescuento()).divide(new BigDecimal("100"), 2, RoundingMode.HALF_UP);
+        BigDecimal base = subtotal.subtract(descuentoTaller);
+        impuesto = base.multiply(new BigDecimal("0.15")).setScale(2, RoundingMode.HALF_UP);
+        total = base.add(impuesto);
         totalPagado = pagado.setScale(2, RoundingMode.HALF_UP);
         saldoPendiente = total.subtract(totalPagado);
     }

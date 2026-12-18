@@ -7,6 +7,7 @@ import org.openxava.actions.ViewBaseAction;
 import org.openxava.jpa.XPersistence;
 
 import jakarta.persistence.EntityManager;
+import ujcv.edu.hn.ProyectoGrupo1.modelo.ConfiguracionFiscal;
 import ujcv.edu.hn.ProyectoGrupo1.modelo.Factura;
 
 // Boton "Emitir": convierte el borrador en una factura fiscal emitida.
@@ -35,6 +36,12 @@ public class EmitirFacturaAction extends ViewBaseAction {
         }
 
         addMessage("info_factura", "Factura " + factura.getNumeroFactura() + " emitida correctamente.");
+
+        // HU-10 CA-02: avisar cuando el rango autorizado por el SAR esta por agotarse
+        ConfiguracionFiscal config = ConfiguracionFiscal.activaConBloqueo(em);
+        if (config != null && config.getFacturasRestantes() < ConfiguracionFiscal.UMBRAL_AVISO) {
+            addWarning("info_factura", config.getAvisoRango());
+        }
 
         // Recarga la pantalla con los datos nuevos (numero, CAI, estado)
         Map<String, Object> clave = new HashMap<>();

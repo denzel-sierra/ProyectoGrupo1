@@ -1,0 +1,499 @@
+categoria;garantia;marca;modelo;variante;anio_desde;anio_hasta;cantidad;precio
+Barras de Transmision;SinGarantia;Nissan;Pathfinder;;2006;2012;1;4000
+Barras de Transmision;SinGarantia;Nissan;Xterra;;1998;2004;2;3000
+Barras de Transmision;SinGarantia;Nissan;Titan;;2004;2015;1;3000
+Barras de Transmision;SinGarantia;Ford;Escape;;2008;2012;1;4000
+Barras de Transmision;SinGarantia;Toyota;Tacoma;;2001;2004;1;5000
+Barras de Transmision;SinGarantia;Isuzu;Trooper;;1998;2002;1;3000
+Barras de Transmision;SinGarantia;Kia;Seltos;;2021;2026;1;5000
+Barras de Transmision;SinGarantia;Isuzu;Rodeo;;1998;2002;2;3000
+Barras de Transmision;SinGarantia;Honda;CR-V;;2002;2006;1;4500
+Barras de Transmision;SinGarantia;Nissan;Frontier;;1998;2004;1;3000
+Barras de Transmision;SinGarantia;Ford;F150;;2015;2020;1;6000
+Barras de Transmision;SinGarantia;Hyundai;Santa Fe;;2001;2006;1;2000
+Barras de Transmision;SinGarantia;Honda;CR-V;Diferencial;2003;2003;1;0
+Barras de Transmision;SinGarantia;Nissan;Frontier;;2005;2012;1;4000
+Barras de Transmision;SinGarantia;Ford;Ranger;;2002;2011;1;2500
+Barras de Transmision;SinGarantia;Toyota;Tacoma;;2005;2015;1;7000
+Barras de Transmision (Cardan);SinGarantia;Ford;Escape;;2008;2012;2;4000
+Barras de Transmision (Cardan);SinGarantia;Honda;CR-V;;2007;2011;1;6000
+Barras de Transmision (Cardan);SinGarantia;Honda;CR-V;;2012;2016;1;7000
+Barras de Transmision (Cardan);SinGarantia;Toyota;Tacoma;;2005;2015;2;8000
+Barras de Transmision (Cardan);SinGarantia;Toyota;Tacoma;4x4;1995;2004;4;5000
+Barras de Transmision (Cardan);SinGarantia;Toyota;Tacoma;Sencillo;1995;2004;3;2500
+Barras de Transmision (Cardan);SinGarantia;Toyota;22R;Sencillo;1989;1994;2;3000
+Barras de Transmision (Cardan);SinGarantia;Honda;Pilot;;2003;2007;1;3000
+Barras de Transmision (Cardan);SinGarantia;Honda;CR-V;;2002;2006;1;4000
+Barras de Transmision (Cardan);SinGarantia;Toyota;RAV4;;2002;2006;1;4500
+Barras de Transmision (Cardan);SinGarantia;Nissan;Frontier;;1998;2004;2;4000
+Barras de Transmision (Cardan);SinGarantia;Nissan;Frontier;;2005;2010;2;4500
+Barras de Transmision (Cardan);SinGarantia;Jeep;Patriot;;2007;2015;2;5000
+Barras de Transmision (Cardan);SinGarantia;Isuzu;Axiom;;2001;2004;1;3000
+Bobinas de Encendido;Electrica;Toyota;Corolla;;2009;2019;2;1800
+Bobinas de Encendido;Electrica;Honda;Civic;;2002;2005;19;800
+Bobinas de Encendido;Electrica;Kia;Spectra;;2005;2008;2;700
+Bobinas de Encendido;Electrica;Kia;Sorento;V6;2009;2013;6;1200
+Bobinas de Encendido;Electrica;Toyota;Camry;;1998;2002;3;900
+Bobinas de Encendido;Electrica;Ford;Focus;;2012;2016;10;700
+Bobinas de Encendido;Electrica;Toyota;Corolla;;2003;2008;3;800
+Bobinas de Encendido;Electrica;Honda;Pilot;;2003;2007;3;900
+Bobinas de Encendido;Electrica;Honda;CR-V;;2002;2006;17;500
+Bobinas de Encendido;Electrica;Nissan;Frontier;V6;2005;2015;11;1500
+Bobinas de Encendido;Electrica;Nissan;Altima;;2002;2006;2;800
+Bobinas de Encendido;Electrica;Toyota;Tacoma;V6;1995;2004;20;500
+Bobinas de Encendido;Electrica;Honda;Civic;;2012;2015;3;1000
+Bobinas de Encendido;Electrica;Mitsubishi;Montero;;1998;2002;10;500
+Bobinas de Encendido;Electrica;Toyota;Tacoma;V6;2005;2015;5;1800
+Bobinas de Encendido;Electrica;Mazda;3;;2006;2009;8;800
+Bobinas de Encendido;Electrica;Mitsubishi;Galant;;2006;2012;7;900
+Bobinas de Encendido;Electrica;Honda;CR-V;;2007;2011;10;1000
+Bobinas de Encendido;Electrica;Honda;Civic;;2006;2011;8;1000
+Bobinas de Encendido;Electrica;Ford;Escape;;2009;2012;5;900
+Bobinas de Encendido;Electrica;Toyota;Corolla;;1998;2002;2;1000
+Bobinas de Encendido;Electrica;Toyota;Tacoma;4 Cilindros;2005;2015;7;1500
+Bobinas de Encendido;Electrica;Honda;CR-V;;2012;2016;3;1200
+Bobinas de Encendido;Electrica;Nissan;Altima;;2007;2012;6;1000
+Bobinas de Encendido;Electrica;Nissan;Altima;;2013;2015;8;1500
+Bobinas de Encendido;Electrica;Ford;Escape;2.0;2013;2018;4;1300
+Motor de Arranque;Electrica;Toyota;Corolla;;2003;2008;4;1500
+Motor de Arranque;Electrica;Toyota;Corolla;;2009;2019;2;3000
+Motor de Arranque;Electrica;Honda;Civic;;2006;2011;3;2500
+Motor de Arranque;Electrica;Honda;Civic;;2001;2005;2;2000
+Motor de Arranque;Electrica;Honda;Civic;;1998;2000;2;1800
+Motor de Arranque;Electrica;Toyota;Tacoma;V6;2005;2015;2;4000
+Motor de Arranque;Electrica;Toyota;Tacoma;4 Cilindros;2005;2015;2;4500
+Motor de Arranque;Electrica;Toyota;Tacoma;V6;1995;2004;2;2500
+Motor de Arranque;Electrica;Toyota;Tacoma;4 Cilindros;1995;2004;2;2800
+Motor de Arranque;Electrica;Honda;CR-V;;2007;2011;1;4500
+Motor de Arranque;Electrica;Honda;CR-V;;2002;2006;2;3000
+Motor de Arranque;Electrica;Isuzu;Rodeo;V6;1998;2002;2;3000
+Motor de Arranque;Electrica;Nissan;Frontier;V6;1998;2004;2;2500
+Motor de Arranque;Electrica;Nissan;Frontier;4 Cilindros;1998;2004;1;3000
+Motor de Arranque;Electrica;Ford;Escape;V6;2008;2012;1;4000
+Motor de Arranque;Electrica;Ford;Escape;4 Cilindros;2008;2012;2;3500
+Compuertas de Paila Traseras;SinGarantia;Toyota;Tacoma;;1995;2004;1;4500
+Compuertas de Paila Traseras;SinGarantia;Toyota;Tacoma;;2005;2015;1;7500
+Compuertas de Paila Traseras;SinGarantia;Nissan;Frontier;;1998;2000;1;4000
+Compuertas de Paila Traseras;SinGarantia;Nissan;Frontier;;2001;2004;1;5000
+Compuertas de Paila Traseras;SinGarantia;Nissan;Pickup;;1989;1997;1;3000
+Compuertas de Paila Traseras;SinGarantia;Chevrolet;S10;;1998;2002;1;3000
+Compuertas de Paila Traseras;SinGarantia;Ford;Ranger;;1994;1997;1;2500
+Compuertas de Paila Traseras;SinGarantia;Ford;Ranger;;2000;2010;1;4000
+Compuertas de Paila Traseras;SinGarantia;Dodge;Ram;;2002;2008;1;5000
+Compuertas de Paila Traseras;SinGarantia;Mazda;B2200;;1985;1998;1;3000
+Compuertas de Paila Traseras;SinGarantia;Nissan;Frontier;;2005;2010;1;5000
+Bumpers Traseros;SinGarantia;Honda;Civic;;2006;2011;1;1500
+Bumpers Traseros;SinGarantia;Toyota;Corolla;;2003;2008;1;1000
+Bumpers Traseros;SinGarantia;Honda;Civic;;2013;2015;1;2000
+Bumpers Traseros;SinGarantia;Toyota;Corolla;;1998;2002;2;800
+Bumpers Traseros;SinGarantia;Honda;Civic;;2001;2005;2;1200
+Bumpers Traseros;SinGarantia;Nissan;Altima;;2013;2015;2;2000
+Bumpers Traseros;SinGarantia;Toyota;Camry;;2003;2006;1;1500
+Bumpers Traseros;SinGarantia;Toyota;Camry;;2007;2010;1;1800
+Bumpers Traseros;SinGarantia;Honda;CR-V;;2002;2006;2;1300
+Bumpers Traseros;SinGarantia;Kia;Sorento;;2009;2013;2;2500
+Bumpers Traseros;SinGarantia;Hyundai;Santa Fe;;2008;2011;2;2000
+Bumpers Traseros;SinGarantia;Honda;Civic;;1998;2000;1;1000
+Bumpers Traseros;SinGarantia;Toyota;Corolla;;2009;2010;1;1500
+Bumpers Traseros;SinGarantia;Toyota;Corolla;;2011;2013;1;1800
+Bumpers Traseros;SinGarantia;Toyota;Corolla;;2014;2019;3;2000
+Bumpers Traseros;SinGarantia;Toyota;Camry;;1998;2001;1;1200
+Bumpers Traseros;SinGarantia;Nissan;Altima;;2007;2012;2;1800
+Bombas Hidraulicas;SinGarantia;Chevrolet;S10;;1998;2002;2;2500
+Bombas Hidraulicas;SinGarantia;Mitsubishi;Montero;;1998;2003;8;2000
+Bombas Hidraulicas;SinGarantia;Hyundai;Accent;;2006;2010;1;1500
+Bombas Hidraulicas;SinGarantia;Jeep;Liberty;;2003;2008;1;2000
+Bombas Hidraulicas;SinGarantia;Honda;Civic;;2002;2005;4;1500
+Bombas Hidraulicas;SinGarantia;Honda;CR-V;;2002;2006;2;3500
+Bombas Hidraulicas;SinGarantia;Honda;CR-V;;2007;2011;1;4000
+Bombas Hidraulicas;SinGarantia;Ford;Escape;;2004;2007;2;2500
+Bombas Hidraulicas;SinGarantia;Hyundai;Santa Fe;;2008;2011;3;3000
+Bombas Hidraulicas;SinGarantia;Nissan;Frontier;4 Cilindros;1998;2004;1;4500
+Bombas Hidraulicas;SinGarantia;Toyota;Tacoma;4 Cilindros;2005;2015;2;5000
+Bombas Hidraulicas;SinGarantia;Kia;Sorento;V6;2000;2006;1;3000
+Bombas Hidraulicas;SinGarantia;Nissan;Frontier;V6;2005;2010;2;3500
+Bombas Hidraulicas;SinGarantia;Toyota;RAV4;;2004;2006;1;3000
+Bombas Hidraulicas;SinGarantia;Toyota;Corolla;;2003;2008;2;1500
+Bombas Hidraulicas;SinGarantia;Kia;Sorento;;2010;2013;1;3500
+Bombas Hidraulicas;SinGarantia;Honda;Accord;;2003;2006;2;3000
+Bombas Hidraulicas;SinGarantia;Nissan;Altima;;2007;2012;2;3000
+Bombas Hidraulicas;SinGarantia;Hyundai;Elantra;;2002;2006;1;2000
+Bombas Hidraulicas;SinGarantia;Toyota;Corolla;;2003;2008;3;2000
+Bombas Hidraulicas;SinGarantia;Toyota;Corolla;;1998;2002;1;3000
+Bombas Hidraulicas;SinGarantia;Honda;Civic;;2006;2011;2;3500
+Bombas Hidraulicas;SinGarantia;Honda;Civic;;2001;2005;2;2000
+Bombas Hidraulicas;SinGarantia;Honda;Civic;;1998;2000;1;1800
+Bombas Hidraulicas;SinGarantia;Toyota;Tacoma;4 Cilindros;2005;2015;2;5000
+Bombas Hidraulicas;SinGarantia;Toyota;Tacoma;V6;2005;2015;2;4000
+Bombas Hidraulicas;SinGarantia;Mitsubishi;Montero;V6;1998;2002;7;1500
+Bombas Hidraulicas;SinGarantia;Mitsubishi;Galant;;2005;2012;2;3000
+Bombas Hidraulicas;SinGarantia;Toyota;RAV4;;2002;2006;2;3000
+Bombas Hidraulicas;SinGarantia;Honda;CR-V;;2002;2006;2;4000
+Bombas Hidraulicas;SinGarantia;Honda;CR-V;;2007;2011;1;4500
+Bombas Hidraulicas;SinGarantia;Isuzu;Rodeo;;1998;2002;2;4000
+Bombas Hidraulicas;SinGarantia;Nissan;Frontier;V6;1998;2004;2;3500
+Bombas Hidraulicas;SinGarantia;Nissan;Frontier;4 Cilindros;1998;2004;1;4500
+Bombas Hidraulicas;SinGarantia;Honda;Pilot;;2003;2007;2;3000
+Bombas Hidraulicas;SinGarantia;Ford;Escape;V6;2002;2007;1;3000
+Blower de Aire Acondicionado;Electrica;Toyota;Corolla;;2003;2008;2;1500
+Blower de Aire Acondicionado;Electrica;Ford;Escape;;2008;2012;1;1800
+Blower de Aire Acondicionado;Electrica;Mitsubishi;Montero;;1998;2002;2;1000
+Blower de Aire Acondicionado;Electrica;Honda;CR-V;;2007;2011;1;1500
+Blower de Aire Acondicionado;Electrica;Kia;Sorento;;2009;2012;2;2000
+Blower de Aire Acondicionado;Electrica;Honda;CR-V;;1998;2001;2;1300
+Blower de Aire Acondicionado;Electrica;Honda;Civic;;2002;2005;5;1400
+Blower de Aire Acondicionado;Electrica;Toyota;Corolla;;2009;2013;3;1800
+Blower de Aire Acondicionado;Electrica;Hyundai;Santa Fe;;2008;2011;2;2000
+Blower de Aire Acondicionado;Electrica;Ford;Focus;;2008;2011;1;2000
+Blower de Aire Acondicionado;Electrica;Toyota;4Runner;;1997;2002;2;1500
+Blower de Aire Acondicionado;Electrica;Toyota;Camry;;2004;2006;1;1800
+Blower de Aire Acondicionado;Electrica;Toyota;Corolla;;1994;1997;2;1000
+Blower de Aire Acondicionado;Electrica;Honda;CR-V;;2002;2006;2;1500
+Blower de Aire Acondicionado;Electrica;Honda;Civic;;2012;2015;2;2000
+Blower de Aire Acondicionado;Electrica;Nissan;Altima;;2013;2015;1;2300
+Blower de Aire Acondicionado;Electrica;Toyota;Camry;;2009;2012;1;2500
+Blower de Aire Acondicionado;Electrica;Toyota;Corolla;;2014;2019;2;2300
+Blower de Aire Acondicionado;Electrica;Isuzu;Rodeo;;1998;2002;2;2000
+Blower de Aire Acondicionado;Electrica;Nissan;Pickup;;1992;1997;2;1300
+Blower de Aire Acondicionado;Electrica;Toyota;Camry;;1998;2002;1;1400
+Blower de Aire Acondicionado;Electrica;Nissan;Frontier;;1998;2004;2;1800
+Blower de Aire Acondicionado;Electrica;Nissan;Frontier;;2005;2010;2;2300
+Vidrios Traseros de Cabina;SinGarantia;Toyota;Tacoma;Liso;1995;2004;4;2000
+Vidrios Traseros de Cabina;SinGarantia;Toyota;Tacoma;Ventanita;1995;2004;5;2500
+Vidrios Traseros de Cabina;SinGarantia;Toyota;Tacoma;Liso;2005;2015;1;3000
+Vidrios Traseros de Cabina;SinGarantia;Toyota;Tacoma;Ventanita;2005;2015;2;6000
+Vidrios Traseros de Cabina;SinGarantia;Ford;Ranger;Ventanita;2002;2010;2;3000
+Vidrios Traseros de Cabina;SinGarantia;Ford;Ranger;Liso;2002;2010;1;2500
+Vidrios Traseros de Cabina;SinGarantia;Nissan;Frontier;Liso;1998;2004;1;2000
+Vidrios Traseros de Cabina;SinGarantia;Nissan;Frontier;Ventanita;1998;2004;2;3000
+Vidrios Traseros de Cabina;SinGarantia;Chevrolet;S10;;1998;2002;1;2500
+Vidrios Traseros de Cabina;SinGarantia;Nissan;Frontier;;2005;2010;2;3500
+Vidrios Traseros de Cabina;SinGarantia;Nissan;Pickup;;1989;1997;2;2000
+Vidrios Traseros de Cabina;SinGarantia;Toyota;22R;;1984;1987;1;5000
+Alternadores;Electrica;Toyota;Corolla;;2003;2008;5;2500
+Alternadores;Electrica;Toyota;Corolla;;2009;2013;2;4000
+Alternadores;Electrica;Honda;Civic;;2006;2011;3;3500
+Alternadores;Electrica;Honda;Civic;;2012;2015;2;4500
+Alternadores;Electrica;Toyota;Tacoma;V6;2005;2015;1;6000
+Alternadores;Electrica;Toyota;Tacoma;V6;1995;2004;2;3500
+Alternadores;Electrica;Honda;CR-V;;2002;2006;1;4000
+Alternadores;Electrica;Toyota;RAV4;;2002;2006;1;3800
+Alternadores;Electrica;Isuzu;Rodeo;V6;1998;2002;2;4500
+Alternadores;Electrica;Toyota;Corolla;;1998;2002;2;2000
+Alternadores;Electrica;Mitsubishi;Galant;;2005;2012;3;4000
+Alternadores;Electrica;Honda;Civic;;1998;2000;1;3000
+Alternadores;Electrica;Honda;Civic;;2001;2005;2;3500
+Alternadores;Electrica;Toyota;Tacoma;4 Cilindros;1995;2004;2;3800
+Alternadores;Electrica;Toyota;Tacoma;4 Cilindros;2005;2015;2;5500
+Alternadores;Electrica;Hyundai;Elantra;;2011;2016;1;5000
+Alternadores;Electrica;Hyundai;Santa Fe;;2008;2011;2;4000
+Bolsas de Aire (lado derecho);Electrica;Kia;Spectra;;2002;2004;1;1000
+Bolsas de Aire (lado derecho);Electrica;Toyota;Matrix;;2003;2006;1;1500
+Bolsas de Aire (lado derecho);Electrica;Toyota;RAV4;;2002;2006;1;2000
+Bolsas de Aire (lado derecho);Electrica;Ford;Ranger;;2002;2010;1;1800
+Bolsas de Aire (lado derecho);Electrica;Ford;F150;;2003;2005;1;2000
+Bolsas de Aire (lado derecho);Electrica;Honda;CR-V;;1999;2001;1;1400
+Bolsas de Aire (lado derecho);Electrica;Toyota;Corolla;;2003;2008;3;1200
+Bolsas de Aire (lado derecho);Electrica;Honda;CR-V;;2009;2011;1;2000
+Bolsas de Aire (lado derecho);Electrica;Toyota;Camry;;1998;2002;1;1300
+Bolsas de Aire (lado derecho);Electrica;Mitsubishi;Montero;;1998;2002;1;1400
+Bolsas de Aire (lado derecho);Electrica;Ford;Escape;;2001;2007;1;1800
+Bolsas de Aire (lado derecho);Electrica;Honda;Civic;;1998;2000;1;1300
+Bolsas de Aire (lado derecho);Electrica;Honda;Civic;;2002;2005;1;1400
+Bolsas de Aire (lado derecho);Electrica;Ford;Escape;;2013;2016;1;2500
+Bolsas de Aire (lado derecho);Electrica;Ford;Focus;;2012;2016;1;2000
+Bolsas de Aire (lado derecho);Electrica;Toyota;Tacoma;;1995;2004;1;2000
+Bolsas de Aire (lado derecho);Electrica;Honda;Civic;;2013;2015;1;2500
+Bolsas de Aire (lado derecho);Electrica;Toyota;Tacoma;;2005;2015;1;2500
+Modulos ABS;Electrica;Nissan;Frontier;;2005;2010;2;5000
+Modulos ABS;Electrica;Ford;Escape;;2013;2016;1;6000
+Modulos ABS;Electrica;Honda;Civic;;2006;2011;3;3500
+Modulos ABS;Electrica;Honda;CR-V;;2002;2006;2;3000
+Modulos ABS;Electrica;Toyota;Corolla;;2009;2013;2;5000
+Modulos ABS;Electrica;Toyota;Corolla;;2014;2019;4;6000
+Modulos ABS;Electrica;Honda;Pilot;;2003;2007;1;3000
+Modulos ABS;Electrica;Toyota;Tacoma;;2001;2004;2;3000
+Modulos ABS;Electrica;Kia;Sorento;;2009;2013;1;7000
+Modulos ABS;Electrica;Toyota;Corolla;;2001;2002;2;2500
+Modulos ABS;Electrica;Chevrolet;S10;;1998;2002;2;3000
+Modulos ABS;Electrica;Ford;Escape;;2009;2012;2;7500
+Modulos ABS;Electrica;Ford;Focus;;2012;2016;2;4000
+Modulos ABS;Electrica;Toyota;Tacoma;;2005;2015;3;6000
+Modulos ABS;Electrica;Toyota;Corolla;;2003;2008;2;2000
+Modulos ABS;Electrica;Nissan;Altima;;2013;2015;1;5000
+Modulos ABS;Electrica;Toyota;4Runner;;1998;2002;2;2500
+Modulos ABS;Electrica;Honda;CR-V;;2007;2011;1;4000
+Radiadores;SinGarantia;Toyota;Camry;;2003;2006;2;2000
+Radiadores;SinGarantia;Toyota;Corolla;;1998;2002;2;1800
+Radiadores;SinGarantia;Toyota;Corolla;;2003;2008;2;2000
+Radiadores;SinGarantia;Toyota;Corolla;;1994;1997;1;1500
+Radiadores;SinGarantia;Toyota;Corolla;;2014;2019;1;2500
+Radiadores;SinGarantia;Honda;Civic;;2002;2005;5;1700
+Radiadores;SinGarantia;Honda;Fit;;2013;2016;1;2200
+Radiadores;SinGarantia;Nissan;Versa;;2013;2015;1;2500
+Radiadores;SinGarantia;Hyundai;Santa Fe;;2008;2011;1;3000
+Radiadores;SinGarantia;Nissan;Sentra;;2002;2006;2;1800
+Radiadores;SinGarantia;Toyota;Tercel;;1994;1997;1;1800
+Radiadores;SinGarantia;Nissan;Altima;;2002;2006;1;3000
+Radiadores;SinGarantia;Ford;Escape;;2013;2016;1;3500
+Radiadores;SinGarantia;Honda;Civic;;2006;2011;3;2300
+Radiadores;SinGarantia;Ford;Focus;;2012;2016;2;2800
+Radiadores;SinGarantia;Ford;Focus;;2008;2011;2;2500
+Radiadores;SinGarantia;Toyota;Corolla;;2011;2013;2;2800
+Radiadores;SinGarantia;Nissan;Frontier;V6;1998;2004;2;3000
+Transmisiones;MotorTransmision;Toyota;Corolla;;2003;2008;2;17000
+Transmisiones;MotorTransmision;Toyota;Corolla;;1998;2002;1;11000
+Transmisiones;MotorTransmision;Toyota;Corolla;;1994;1997;2;8000
+Transmisiones;MotorTransmision;Honda;Civic;;2006;2011;4;13000
+Transmisiones;MotorTransmision;Honda;Civic;Mecanica;2006;2011;1;10000
+Transmisiones;MotorTransmision;Honda;Civic;CVT;2012;2015;2;30000
+Transmisiones;MotorTransmision;Ford;Focus;;2012;2016;2;35000
+Transmisiones;MotorTransmision;Toyota;Corolla;;2014;2019;1;50000
+Transmisiones;MotorTransmision;Toyota;Corolla;;2009;2013;1;25000
+Transmisiones;MotorTransmision;Nissan;Frontier;V6;1998;2004;1;23000
+Transmisiones;MotorTransmision;Ford;Escape;;2009;2012;2;20000
+Transmisiones;MotorTransmision;Nissan;Frontier;V6;2005;2010;2;23000
+Transmisiones;MotorTransmision;Ford;Focus;;2008;2011;2;10000
+Transmisiones;MotorTransmision;Nissan;Sentra;;2002;2006;2;9000
+Transmisiones;MotorTransmision;Ford;Ranger;4 Cilindros;2002;2010;1;18000
+Transmisiones;MotorTransmision;Toyota;Tacoma;4 Cilindros;2005;2015;2;28000
+Transmisiones;MotorTransmision;Toyota;Tacoma;V6;2005;2015;3;27000
+Transmisiones;MotorTransmision;Isuzu;Rodeo;V6;1998;2002;2;25000
+Cremalleras de Direccion;SinGarantia;Ford;Escape;;2008;2012;3;5000
+Cremalleras de Direccion;SinGarantia;Ford;Focus;;2012;2016;3;10000
+Cremalleras de Direccion;SinGarantia;Nissan;Frontier;;2005;2010;2;7000
+Cremalleras de Direccion;SinGarantia;Toyota;Tacoma;;2005;2015;3;12000
+Cremalleras de Direccion;SinGarantia;Toyota;Corolla;;2003;2008;4;4000
+Cremalleras de Direccion;SinGarantia;Toyota;Corolla;;2009;2019;3;5500
+Cremalleras de Direccion;SinGarantia;Honda;Civic;;1998;2000;1;4500
+Cremalleras de Direccion;SinGarantia;Toyota;Corolla;;1998;2002;1;4000
+Cremalleras de Direccion;SinGarantia;Honda;CR-V;;2002;2006;2;4500
+Cremalleras de Direccion;SinGarantia;Honda;Civic;;2006;2011;3;5000
+Cremalleras de Direccion;SinGarantia;Honda;Civic;;2012;2015;3;15000
+Cremalleras de Direccion;SinGarantia;Ford;Focus;;2004;2007;1;4500
+Cremalleras de Direccion;SinGarantia;Honda;CR-V;;2007;2011;1;7000
+Cremalleras de Direccion;SinGarantia;Honda;CR-V;;2012;2016;1;25000
+Cremalleras de Direccion;SinGarantia;Ford;F150;;2018;2020;1;35000
+Cremalleras de Direccion;SinGarantia;Nissan;Sentra;;2002;2006;2;3500
+Cremalleras de Direccion;SinGarantia;Nissan;Altima;;2007;2012;4;4000
+Cremalleras de Direccion;SinGarantia;Nissan;Altima;;2013;2015;2;8000
+Cremalleras de Direccion;SinGarantia;Honda;Fit;;2008;2012;1;5000
+Cremalleras de Direccion;SinGarantia;Chevrolet;Spark;;2013;2016;1;25000
+Cremalleras de Direccion;SinGarantia;Toyota;Tacoma;;1995;2004;2;9000
+Motores;MotorTransmision;Toyota;Corolla;;1994;1997;3;15000
+Motores;MotorTransmision;Toyota;Corolla;;2003;2008;2;25000
+Motores;MotorTransmision;Toyota;Corolla;;1998;2002;1;23000
+Motores;MotorTransmision;Honda;Civic;;2006;2011;3;24000
+Motores;MotorTransmision;Honda;Civic;;2012;2015;3;23000
+Motores;MotorTransmision;Honda;Civic;;1998;2000;1;18000
+Motores;MotorTransmision;Nissan;Frontier;V6;1998;2004;2;38000
+Motores;MotorTransmision;Nissan;Frontier;4 Cilindros;1998;2004;1;40000
+Motores;MotorTransmision;Nissan;Frontier;V6;2005;2010;1;58000
+Motores;MotorTransmision;Nissan;Versa;;2014;2016;2;23000
+Motores;MotorTransmision;Nissan;Sentra;;2002;2006;2;15000
+Motores;MotorTransmision;Isuzu;Rodeo;;1998;2002;2;35000
+Motores;MotorTransmision;Toyota;22R;;1984;1994;1;35000
+Motores;MotorTransmision;Honda;CR-V;;2002;2006;1;25000
+Motores;MotorTransmision;Toyota;Tacoma;V6;2005;2015;2;80000
+Motores;MotorTransmision;Toyota;Tacoma;4 Cilindros;2005;2015;1;70000
+Motores;MotorTransmision;Nissan;Altima;;2007;2012;2;25000
+Motores;MotorTransmision;Kia;Sorento;;2009;2013;1;55000
+Palancas de Cambios;SinGarantia;Honda;Civic;;2012;2015;2;2000
+Palancas de Cambios;SinGarantia;Toyota;Tacoma;;2005;2015;4;2300
+Palancas de Cambios;SinGarantia;Toyota;Corolla;;2003;2008;4;1500
+Palancas de Cambios;SinGarantia;Toyota;Corolla;;2014;2019;3;2500
+Palancas de Cambios;SinGarantia;Honda;Civic;;2002;2005;3;1800
+Palancas de Cambios;SinGarantia;Toyota;Corolla;;2009;2010;2;2000
+Palancas de Cambios;SinGarantia;Toyota;Corolla;;2011;2013;2;2200
+Palancas de Cambios;SinGarantia;Honda;Civic;;2006;2011;3;2000
+Palancas de Cambios;SinGarantia;Ford;Escape;;2008;2012;2;1800
+Palancas de Cambios;SinGarantia;Mitsubishi;Galant;;2005;2008;1;2000
+Palancas de Cambios;SinGarantia;Mitsubishi;Galant;;2009;2012;2;2200
+Palancas de Cambios;SinGarantia;Ford;Focus;;2008;2011;1;1800
+Palancas de Cambios;SinGarantia;Nissan;Frontier;;2005;2010;3;1800
+Palancas de Cambios;SinGarantia;Honda;CR-V;;2009;2011;1;2500
+Palancas de Cambios;SinGarantia;Nissan;Altima;;2007;2012;1;2400
+Palancas de Cambios;SinGarantia;Honda;CR-V;;2012;2016;1;2500
+Palancas de Cambios;SinGarantia;Nissan;Frontier;;2001;2004;2;2000
+Palancas de Cambios;SinGarantia;Mitsubishi;Montero;;1998;1999;2;1500
+Compresores de Aire;SinGarantia;Toyota;Corolla;;2003;2008;2;3500
+Compresores de Aire;SinGarantia;Toyota;Corolla;;1998;2002;1;3000
+Compresores de Aire;SinGarantia;Toyota;Corolla;;2009;2015;1;6500
+Compresores de Aire;SinGarantia;Honda;Civic;;2006;2011;1;4000
+Compresores de Aire;SinGarantia;Honda;Civic;;2001;2005;2;2500
+Compresores de Aire;SinGarantia;Honda;Civic;;1998;2000;1;2000
+Compresores de Aire;SinGarantia;Toyota;Tacoma;V6;2005;2015;2;7000
+Compresores de Aire;SinGarantia;Toyota;Tacoma;4 Cilindros;2005;2015;1;6000
+Compresores de Aire;SinGarantia;Mitsubishi;Galant;;2006;2012;1;6000
+Compresores de Aire;SinGarantia;Toyota;RAV4;;2002;2006;1;4000
+Compresores de Aire;SinGarantia;Honda;CR-V;;2002;2006;1;4500
+Compresores de Aire;SinGarantia;Honda;CR-V;;2007;2011;1;6000
+Compresores de Aire;SinGarantia;Isuzu;Rodeo;;1998;2002;2;3500
+Compresores de Aire;SinGarantia;Nissan;Frontier;4 Cilindros;1998;2004;1;4000
+Compresores de Aire;SinGarantia;Nissan;Frontier;V6;1998;2004;2;3500
+Compresores de Aire;SinGarantia;Ford;Escape;V6;2008;2012;1;5000
+Compresores de Aire;SinGarantia;Ford;Escape;4 Cilindros;2008;2012;1;5500
+Sensores MAF;Electrica;Hyundai;Elantra;;2002;2006;2;1500
+Sensores MAF;Electrica;Nissan;Sentra;;2002;2006;1;3000
+Sensores MAF;Electrica;Toyota;4Runner;;1998;2000;2;2500
+Sensores MAF;Electrica;Toyota;Corolla;;2003;2008;11;1200
+Sensores MAF;Electrica;Nissan;Frontier;V6;1998;2004;3;3000
+Sensores MAF;Electrica;Honda;Civic;;2006;2011;2;1500
+Sensores MAF;Electrica;Toyota;Corolla;;2009;2019;5;1800
+Sensores MAF;Electrica;Scion;xB;;2004;2008;1;2000
+Sensores MAF;Electrica;Mitsubishi;Galant;;2006;2012;1;2000
+Sensores MAF;Electrica;Chevrolet;Camaro;;2010;2013;1;3000
+Sensores MAF;Electrica;Nissan;Altima;;2007;2012;3;2000
+Sensores MAF;Electrica;Ford;Ranger;4 Cilindros;2002;2015;1;2500
+Sensores MAF;Electrica;Toyota;Tacoma;4 Cilindros;2005;2015;1;2500
+Sensores MAF;Electrica;Ford;Ranger;V6;2002;2010;4;2500
+Sensores MAF;Electrica;Nissan;Altima;;2003;2006;1;2000
+Sensores MAF;Electrica;Toyota;4Runner;;2001;2002;1;2500
+Sensores MAF;Electrica;Mazda;3;;2004;2008;1;2000
+Sensores MAF;Electrica;Nissan;Sentra;;2007;2012;1;1800
+Sensores MAF;Electrica;Chevrolet;S10;;1998;2002;1;2500
+Control de Aire Acondicionado;Electrica;Isuzu;Rodeo;;1998;2002;1;1500
+Control de Aire Acondicionado;Electrica;Toyota;Corolla;;1998;2002;1;1000
+Control de Aire Acondicionado;Electrica;Toyota;Tacoma;;2013;2015;1;2500
+Control de Aire Acondicionado;Electrica;Ford;Ranger;;2002;2010;4;1000
+Control de Aire Acondicionado;Electrica;Toyota;Corolla;;2014;2016;2;2000
+Control de Aire Acondicionado;Electrica;Nissan;Altima;;2013;2015;1;1800
+Control de Aire Acondicionado;Electrica;Honda;CR-V;;2002;2006;1;1200
+Control de Aire Acondicionado;Electrica;Nissan;Xterra;;2001;2004;2;1500
+Control de Aire Acondicionado;Electrica;Hyundai;Elantra;;2011;2015;1;2500
+Control de Aire Acondicionado;Electrica;Toyota;Corolla;;2003;2008;3;800
+Control de Aire Acondicionado;Electrica;Mitsubishi;Galant;;2009;2012;4;1800
+Control de Aire Acondicionado;Electrica;Toyota;Tacoma;;2001;2004;1;1500
+Control de Aire Acondicionado;Electrica;Mitsubishi;Galant;;2006;2008;2;2000
+Control de Aire Acondicionado;Electrica;Ford;Escape;;2009;2012;2;1700
+Control de Aire Acondicionado;Electrica;Toyota;Corolla;;2009;2013;3;1500
+Control de Aire Acondicionado;Electrica;Toyota;RAV4;;2003;2005;1;1800
+Control de Aire Acondicionado;Electrica;Kia;Sorento;;2010;2013;2;2000
+Control de Aire Acondicionado;Electrica;Nissan;Frontier;;2005;2010;2;1800
+Control de Aire Acondicionado;Electrica;Hyundai;Santa Fe;;2008;2012;2;1400
+Control de Aire Acondicionado;Electrica;Ford;Focus;;2008;2011;1;1700
+Control de Aire Acondicionado;Electrica;Mazda;Tribute;;2008;2011;1;2500
+Control de Aire Acondicionado;Electrica;Toyota;Camry;;1998;2002;1;1400
+Control de Aire Acondicionado;Electrica;Dodge;Dart;;2012;2016;1;2500
+Parrillas Delanteras;SinGarantia;Isuzu;Rodeo;;1998;2002;1;2000
+Parrillas Delanteras;SinGarantia;Honda;Civic;;1998;2000;1;1200
+Parrillas Delanteras;SinGarantia;Honda;Civic;Coupe;2012;2012;1;1500
+Parrillas Delanteras;SinGarantia;Kia;Seltos;;2021;2024;1;2500
+Parrillas Delanteras;SinGarantia;Toyota;Tacoma;;2005;2012;1;3000
+Parrillas Delanteras;SinGarantia;Ford;Escape;;2008;2012;1;2500
+Parrillas Delanteras;SinGarantia;Honda;Civic;;2009;2011;1;2000
+Parrillas Delanteras;SinGarantia;Hyundai;Elantra;;2011;2015;1;1800
+Parrillas Delanteras;SinGarantia;Kia;Sorento;;2010;2013;1;2000
+Parrillas Delanteras;SinGarantia;Toyota;22R;;1988;1994;3;2500
+Parrillas Delanteras;SinGarantia;Ford;Escape;;2013;2015;1;1800
+Parrillas Delanteras;SinGarantia;Nissan;Frontier;;2009;2012;1;3000
+Parrillas Delanteras;SinGarantia;Honda;Civic;;2006;2008;1;1200
+Parrillas Delanteras;SinGarantia;Toyota;Corolla;;2014;2016;3;1500
+Parrillas Delanteras;SinGarantia;Toyota;Matrix;;2003;2008;3;1200
+Parrillas Delanteras;SinGarantia;Mazda;Tribute;;2008;2011;1;3000
+Parrillas Delanteras;SinGarantia;Toyota;Corolla;;2003;2004;1;1000
+Parrillas Delanteras;SinGarantia;Honda;Civic;;2004;2005;3;1200
+Parrillas Delanteras;SinGarantia;Ford;Focus;;2009;2011;2;1800
+Parrillas Delanteras;SinGarantia;Dodge;Caliber;;2007;2010;2;2000
+Parrillas Delanteras;SinGarantia;Toyota;Tacoma;;2017;2020;1;5000
+Parrillas Delanteras;SinGarantia;Honda;Fit;;2013;2016;1;1700
+Bumpers Delanteros;SinGarantia;Nissan;Sentra;;2017;2019;1;3000
+Bumpers Delanteros;SinGarantia;Nissan;Altima;;2010;2012;1;2500
+Bumpers Delanteros;SinGarantia;Honda;Civic;;2009;2011;1;2000
+Bumpers Delanteros;SinGarantia;Mitsubishi;Galant;;2005;2007;1;5000
+Bumpers Delanteros;SinGarantia;Toyota;Corolla;;1998;2000;1;1200
+Bumpers Delanteros;SinGarantia;Nissan;Pathfinder;;2005;2008;1;2500
+Bumpers Delanteros;SinGarantia;Ford;Escape;;2008;2012;2;3000
+Bumpers Delanteros;SinGarantia;Mitsubishi;Lancer;;2004;2006;1;2000
+Bumpers Delanteros;SinGarantia;Honda;Civic;;2012;2012;1;2500
+Bumpers Delanteros;SinGarantia;Honda;Civic;;1998;2000;1;1500
+Bumpers Delanteros;SinGarantia;Isuzu;Trooper;;1998;2002;1;2000
+Bumpers Delanteros;SinGarantia;Isuzu;Rodeo;;1998;2002;1;2500
+Bumpers Delanteros;SinGarantia;Pontiac;Vibe;;2003;2008;1;5000
+Bumpers Delanteros;SinGarantia;Honda;Civic;;2004;2005;1;2000
+Bumpers Delanteros;SinGarantia;Hyundai;Elantra;;2002;2006;1;1500
+Bumpers Delanteros;SinGarantia;Toyota;Tercel;;1994;1997;1;1200
+Bumpers Delanteros;SinGarantia;Toyota;Camry;;2003;2006;1;2500
+Bumpers Delanteros;SinGarantia;Nissan;Xterra;;2005;2008;1;2000
+Bumpers Delanteros;SinGarantia;Toyota;Matrix;;2003;2008;1;2500
+Bumpers Delanteros;SinGarantia;Honda;Civic;Coupe;1992;1995;1;2000
+Bumpers Delanteros;SinGarantia;Honda;CR-V;;2004;2005;1;2500
+Bumpers Delanteros;SinGarantia;Hyundai;Santa Fe;;2000;2006;1;2500
+Bumpers Delanteros;SinGarantia;Dodge;Caliber;;2007;2010;1;3000
+Bumpers Delanteros;SinGarantia;Mitsubishi;Lancer;;2009;2011;1;3000
+Bumpers Delanteros;SinGarantia;Mazda;3;;2009;2012;1;4000
+Bumpers Delanteros;SinGarantia;Nissan;Versa;;2012;2015;1;3000
+Bumpers Delanteros;SinGarantia;Ford;Focus;;2008;2011;2;2500
+Bumpers Delanteros;SinGarantia;Ford;Focus;;2012;2013;3;2000
+Bumpers Delanteros;SinGarantia;Kia;Spectra;;2006;2008;1;1500
+Baules Traseros;SinGarantia;Mitsubishi;Galant;;2008;2012;5;3000
+Baules Traseros;SinGarantia;Honda;Civic;;1998;2000;2;2000
+Baules Traseros;SinGarantia;Honda;Civic;Coupe;2013;2015;1;6000
+Baules Traseros;SinGarantia;Toyota;Yaris;;2005;2013;1;3000
+Baules Traseros;SinGarantia;Toyota;Camry;;1998;2002;1;2000
+Baules Traseros;SinGarantia;Honda;Civic;;1992;1995;1;2500
+Baules Traseros;SinGarantia;Nissan;Altima;;2002;2006;2;2000
+Baules Traseros;SinGarantia;Nissan;Altima;;2007;2011;3;3000
+Baules Traseros;SinGarantia;Honda;Civic;;2006;2011;4;2500
+Baules Traseros;SinGarantia;Mazda;3;;2004;2008;3;2500
+Baules Traseros;SinGarantia;Honda;Civic;Coupe;2006;2011;2;4000
+Baules Traseros;SinGarantia;Honda;Civic;;2001;2006;5;2000
+Baules Traseros;SinGarantia;Toyota;Corolla;;1998;2002;7;1500
+Baules Traseros;SinGarantia;Toyota;Corolla;;2003;2008;12;1500
+Baules Traseros;SinGarantia;Mitsubishi;Lancer;;2004;2007;1;2000
+Baules Traseros;SinGarantia;Toyota;Echo;;2000;2005;1;2000
+Baules Traseros;SinGarantia;Nissan;Altima;;2016;2019;2;5000
+Baules Traseros;SinGarantia;Honda;Civic;Coupe;1996;1997;1;2000
+Baules Traseros;SinGarantia;Mitsubishi;Lancer;;2009;2012;2;3000
+Baules Traseros;SinGarantia;Toyota;Tercel;;1994;1997;1;2000
+Baules Traseros;SinGarantia;Chevrolet;Prizm;;1998;2000;1;2000
+Baules Traseros;SinGarantia;Acura;Hatchback;;1995;1998;1;2500
+Baules Traseros;SinGarantia;Honda;Accord;;2003;2006;2;2500
+Baules Traseros;SinGarantia;Ford;Fusion;;2013;2020;1;4000
+Baules Traseros;SinGarantia;Chevrolet;Camaro;;2010;2013;1;5000
+Baules Traseros;SinGarantia;Honda;Civic;;2002;2004;3;2500
+Baules Traseros;SinGarantia;Infiniti;G37;;2009;2012;1;7000
+Baules Traseros;SinGarantia;Ford;Focus;;2008;2011;4;3000
+Baules Traseros;SinGarantia;Toyota;Corolla;;2020;2025;1;8000
+Baules Traseros;SinGarantia;Honda;Civic;Coupe;2012;2012;1;5000
+Baules Traseros;SinGarantia;Toyota;Corolla;;2009;2010;1;5000
+Baules Traseros;SinGarantia;Toyota;Corolla;;2011;2013;1;6000
+Baules Traseros;SinGarantia;Honda;Civic;Sedan;2012;2012;1;6000
+Baules Traseros;SinGarantia;Ford;Focus;;2005;2007;1;2500
+Baules Traseros;SinGarantia;Hyundai;Elantra;;2016;2018;1;6000
+Baules Traseros;SinGarantia;Mazda;Protege;;1998;2002;1;2000
+Baules Traseros;SinGarantia;Mitsubishi;Galant;;2005;2008;1;4000
+Baules Traseros;SinGarantia;Toyota;Corolla;;2014;2019;2;7000
+Baules Traseros;SinGarantia;Ford;Focus;;2012;2015;5;2000
+Baules Traseros;SinGarantia;Toyota;Camry;;2009;2012;1;3000
+Baules Traseros;SinGarantia;Toyota;Corolla;;1989;1992;1;2000
+Baules Traseros;SinGarantia;Nissan;Altima;;1999;2002;1;2000
+Compuertas Traseras;SinGarantia;Hyundai;Santa Fe;;2008;2011;5;4000
+Compuertas Traseras;SinGarantia;Ford;Escape;;2002;2007;1;3000
+Compuertas Traseras;SinGarantia;Mazda;Tribute;;2007;2011;1;5000
+Compuertas Traseras;SinGarantia;Honda;Element;;2003;2011;1;3000
+Compuertas Traseras;SinGarantia;Kia;Sorento;;2010;2013;1;5000
+Compuertas Traseras;SinGarantia;Toyota;4Runner;;1998;2002;1;6000
+Compuertas Traseras;SinGarantia;Honda;CR-V;;2002;2006;4;3000
+Compuertas Traseras;SinGarantia;Toyota;Matrix;;2003;2008;2;3000
+Compuertas Traseras;SinGarantia;Kia;Sorento;;2002;2009;1;4000
+Compuertas Traseras;SinGarantia;Hyundai;Tucson;;2004;2009;1;3000
+Compuertas Traseras;SinGarantia;Mazda;Tribute;;2002;2007;1;3000
+Compuertas Traseras;SinGarantia;Jeep;Compass;;2011;2017;2;7000
+Compuertas Traseras;SinGarantia;Acura;RSX;;2004;2005;1;7000
+Compuertas Traseras;SinGarantia;Hyundai;Accent;;1999;2006;1;4000
+Compuertas Traseras;SinGarantia;Kia;Sorento;GDI;2009;2013;2;7000
+Compuertas Traseras;SinGarantia;Honda;Fit;;2009;2012;1;6000
+Compuertas Traseras;SinGarantia;Honda;Fit;;2013;2016;1;7000
+Compuertas Traseras;SinGarantia;Ford;Focus;Hatchback;2012;2015;1;5000
+Compuertas Traseras;SinGarantia;Mazda;3;;2007;2008;1;4000
+Compuertas Traseras;SinGarantia;Nissan;Xterra;;2005;2010;2;4000
+Compuertas Traseras;SinGarantia;Mazda;3;Speed;2009;2012;1;7000
+Compuertas Traseras;SinGarantia;Scion;xB;;2004;2007;1;3000
+Compuertas Traseras;SinGarantia;Ford;Escape;;2008;2012;1;5000
+Compuertas Traseras;SinGarantia;Jeep;Cherokee;;2013;2017;1;8000
+Compuertas Traseras;SinGarantia;Kia;Sportage;;2010;2015;1;5000
+Compuertas Traseras;SinGarantia;Nissan;Rogue;;2008;2013;1;3000
+Compuertas Traseras;SinGarantia;Pontiac;Vibe;;2003;2008;1;7000
+Compuertas Traseras;SinGarantia;Nissan;Xterra;;2001;2004;1;5000
+Compuertas Traseras;SinGarantia;Isuzu;Rodeo;;1998;2002;4;5000

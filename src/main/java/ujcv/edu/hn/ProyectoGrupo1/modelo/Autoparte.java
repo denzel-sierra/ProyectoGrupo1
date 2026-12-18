@@ -21,6 +21,9 @@ import ujcv.edu.hn.ProyectoGrupo1.validadores.ValidadorAutoparte;
                 @PropertyValue(name = "id"),
                 @PropertyValue(name = "descripcion"),
                 @PropertyValue(name = "anio"),
+                @PropertyValue(name = "anioHasta"),
+                @PropertyValue(name = "precioBase"),
+                @PropertyValue(name = "costoProrrateado"),
                 @PropertyValue(name = "ubicacion")
         }
 )
@@ -28,7 +31,8 @@ import ujcv.edu.hn.ProyectoGrupo1.validadores.ValidadorAutoparte;
         "Identificacion [ sku, estado, fechaVenta, creadoEn; estadoRotacion ];" +
                 "DatosDeLaAutoparte [" +
                 "   descripcion;" +
-                "   marca, modelo, anio;" +
+                "   marca, modelo;" +
+                "   anio, anioHasta, compatibilidad;" +
                 "   categoria, condicion;" +
                 "];" +
                 "Almacenamiento [" +
@@ -37,9 +41,9 @@ import ujcv.edu.hn.ProyectoGrupo1.validadores.ValidadorAutoparte;
                 "]"
 )
 @Tabs({
-        @Tab(properties = "sku, descripcion, marca, modelo, anio, condicion, estado, categoria.nombre, ubicacion.zona, ubicacion.pasillo, ubicacion.estante, lote.codigo, costoProrrateado, precioBase"),
+        @Tab(properties = "sku, descripcion, marca, modelo, anio, anioHasta, condicion, estado, categoria.nombre, ubicacion.zona, ubicacion.pasillo, ubicacion.estante, lote.codigo, costoProrrateado, precioBase"),
         @Tab(name = "Consulta",
-                properties = "sku, descripcion, marca, modelo, anio, condicion, estado, disponibilidad, fechaVenta, precioVenta, avisoPrecio, categoria.nombre, ubicacion.zona, ubicacion.pasillo, ubicacion.estante, ubicacion.nivel",
+                properties = "sku, descripcion, marca, modelo, anio, anioHasta, condicion, estado, disponibilidad, fechaVenta, precioVenta, avisoPrecio, categoria.nombre, ubicacion.zona, ubicacion.pasillo, ubicacion.estante, ubicacion.nivel",
                 defaultOrder = "${sku} asc"),
         // HU-16 / S-02: piezas Disponibles con mas de 90 dias sin venderse
         @Tab(name = "Estancado",
@@ -81,6 +85,10 @@ public class Autoparte {
     @Column(nullable = false)
     @Required(message = "Ingrese un anio valido")
     Integer anio;
+
+    // Compatibilidad: ultimo anio del rango de vehiculos al que le sirve la pieza (vacio = solo el anio desde)
+    @Column(name = "anio_hasta")
+    Integer anioHasta;
 
     @Enumerated(EnumType.STRING)
     @Column(length = 30, nullable = false)
@@ -128,6 +136,14 @@ public class Autoparte {
     @ReadOnly
     LocalDateTime fechaVenta;
 
+    // Rango de compatibilidad (por ejemplo 2002 - 2006)
+    @Depends("anio, anioHasta")
+    public String getCompatibilidad() {
+        if (anio == null) return "";
+        if (anioHasta == null || anioHasta.equals(anio)) return String.valueOf(anio);
+        return anio + " - " + anioHasta;
+    }
+
     // HU-04 CA-02: una pieza que no esta Disponible se muestra como "No disponible"
     @Depends("estado")
     public String getDisponibilidad() {
@@ -153,7 +169,26 @@ public class Autoparte {
     public LocalDateTime getGarantiaHasta() {
         if (estado != EstadoAutoparte.Vendida || fechaVenta == null || categoria == null) return null;
         int horas = categoria.getHorasGarantia();
-        return horas > 0 ? fechaVenta.plusHours(horas) : null;
+        if (horas <= 0) return null;
+        // RN-05: si la pieza se vendio a un taller, la garantia se extiende a 30 dias
+        if (vendidaATaller()) horas = Math.max(horas, Cliente.DIAS_GARANTIA_TALLER * 24);
+        return fechaVenta.plusHours(horas);
+    }
+
+    private boolean vendidaATaller() {
+        if (id == null) return false;
+        try {
+            jakarta.persistence.EntityManager em = org.openxava.jpa.XPersistence.getManager();
+            Long n = em.createQuery("select count(f) from Factura f join f.autopartes a "
+                            + "where a.id = :id and f.estado = :estado and f.cliente.tipo = 'Taller'", Long.class)
+                    .setParameter("id", id)
+                    .setParameter("estado", EstadoFactura.Emitida)
+                    .setFlushMode(jakarta.persistence.FlushModeType.COMMIT)
+                    .getSingleResult();
+            return n != null && n > 0;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     @Hidden

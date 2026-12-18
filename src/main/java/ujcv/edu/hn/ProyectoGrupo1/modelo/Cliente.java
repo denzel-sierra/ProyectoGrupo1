@@ -42,6 +42,15 @@ public class Cliente {
     @Column(length=20)
     String tipo = "Particular"; // Particular o Taller
 
+    // RN-05: los talleres tienen 10% de descuento y garantia extendida a 30 dias
+    public static final java.math.BigDecimal DESCUENTO_TALLER = new java.math.BigDecimal("0.10");
+    public static final int DIAS_GARANTIA_TALLER = 30;
+
+    @Hidden
+    public boolean isTaller() {
+        return "Taller".equalsIgnoreCase(tipo);
+    }
+
     // ---------------- HU-12: historial de compras del cliente ----------------
 
     // CA-01: compras (facturas emitidas), de la mas reciente a la mas antigua

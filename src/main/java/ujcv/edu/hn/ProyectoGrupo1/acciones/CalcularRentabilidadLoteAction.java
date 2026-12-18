@@ -25,7 +25,12 @@ public class CalcularRentabilidadLoteAction extends ViewBaseAction {
         if (inicio != null) reporte.setFechaInicio(inicio);
         if (fin != null) reporte.setFechaFin(fin);
 
-        reporte.calcular();
+        try {
+            reporte.calcular();
+        } catch (Exception e) {
+            addError("error_reporte", "No se pudo calcular la rentabilidad: " + e.getMessage());
+            return;
+        }
 
         getView().setValue("fechaInicio", reporte.getFechaInicio());
         getView().setValue("fechaFin", reporte.getFechaFin());
@@ -36,6 +41,7 @@ public class CalcularRentabilidadLoteAction extends ViewBaseAction {
         getView().setValue("piezasVendidas", reporte.getPiezasVendidas());
         getView().setValue("inventarioPendiente", reporte.getInventarioPendiente());
         getView().setValue("valorInventarioPendiente", reporte.getValorInventarioPendiente());
+        getView().setValue("avisoParcial", reporte.getAvisoParcial());
         getView().setValue("detallePiezas", reporte.getDetallePiezas());
     }
 
