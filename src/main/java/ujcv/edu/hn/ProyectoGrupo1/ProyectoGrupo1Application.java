@@ -15,7 +15,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class ProyectoGrupo1Application extends OpenXavaApplication {
 
 	public static void main(String[] args) throws Exception {
-		DBServer.start("ProyectoGrupo1-db"); // Para usar tu propia base de datos comenta esta l�nea y configura src/main/resources/application.properties
+		// DBServer.start("ProyectoGrupo1-db"); // Para usar tu propia base de datos comenta esta l�nea y configura src/main/resources/application.properties
 		SpringApplication.run(ProyectoGrupo1Application.class, args);
 	}
 
