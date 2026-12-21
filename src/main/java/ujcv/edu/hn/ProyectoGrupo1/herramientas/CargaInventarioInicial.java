@@ -27,7 +27,7 @@ import java.util.Set;
  * Carga unica del inventario inicial del yonker (datos de las hojas del dueno).
  *
  * COMO USARLA (desde IntelliJ):
- *  1. Ejecute la aplicacion normalmente (asi la base de datos queda encendida en el puerto 1666).
+ *  1. Ejecute la aplicacion normalmente (asi la base de datos queda encendida).
  *  2. Ejecute esta clase (clic derecho sobre el archivo > Run 'CargaInventarioInicial.main()').
  *  3. Para deshacer la carga: edite "Run > Edit Configurations", ponga el argumento "borrar"
  *     en "Program arguments" y vuelva a ejecutar la clase.
@@ -39,9 +39,10 @@ import java.util.Set;
  */
 public class CargaInventarioInicial {
 
-    static final String URL = "jdbc:hsqldb:hsql://localhost:1666";
-    static final String USUARIO = "sa";
-    static final String CLAVE = "";
+    // Conexion a PostgreSQL (cambia la clave si usaste otra en tu contenedor Podman)
+    static final String URL = "jdbc:postgresql://localhost:5432/erp_yonker";
+    static final String USUARIO = "erp_yonker";
+    static final String CLAVE = "yonker2026";
 
     static final String ARCHIVO = "/datos/inventario_inicial.csv";
     static final String CODIGO_LOTE = "CARGA-INICIAL-DUENO";
@@ -165,9 +166,9 @@ public class CargaInventarioInicial {
                 "insert into ubicaciones (zona, pasillo, estante, nivel, descripcion) values (?, ?, ?, ?, ?)",
                 Statement.RETURN_GENERATED_KEYS);
              PreparedStatement psAut = con.prepareStatement(
-                "insert into autopartes (anio, anio_hasta, condicion, costo_prorrateado, creado_en, descripcion, "
-                + "estado, marca, modelo, precio_base, sku, categoria_id, lote_id, ubicacion_id) "
-                + "values (?, ?, 'Usada', ?, ?, ?, 'Disponible', ?, ?, ?, ?, ?, ?, ?)")) {
+                     "insert into autopartes (anio, anio_hasta, condicion, costo_prorrateado, creado_en, descripcion, "
+                             + "estado, marca, modelo, precio_base, sku, categoria_id, lote_id, ubicacion_id) "
+                             + "values (?, ?, 'Usada', ?, ?, ?, 'Disponible', ?, ?, ?, ?, ?, ?, ?)")) {
 
             for (Fila f : filas) {
                 int linea = lineaPorCategoria.merge(f.categoria, 1, Integer::sum);
@@ -266,10 +267,11 @@ public class CargaInventarioInicial {
         return precio.multiply(PORCENTAJE_COSTO).setScale(2, RoundingMode.HALF_UP);
     }
 
+    // Corregido para funcionar en HSQLDB y PostgreSQL (normaliza a minusculas)
     static boolean existeColumnaAnioHasta(Connection con) throws SQLException {
         try (Statement st = con.createStatement();
              ResultSet rs = st.executeQuery("select count(*) from INFORMATION_SCHEMA.COLUMNS "
-                     + "where TABLE_NAME = 'AUTOPARTES' and COLUMN_NAME = 'ANIO_HASTA'")) {
+                     + "where lower(TABLE_NAME) = 'autopartes' and lower(COLUMN_NAME) = 'anio_hasta'")) {
             rs.next();
             return rs.getInt(1) > 0;
         }
